@@ -1,0 +1,10 @@
+Data compression is the process of encoding information using fewer bits than the original representation.
+Huffman coding is a greedy algorithm that assigns shorter binary codes to characters that appear more often
+and longer binary codes to characters that appear less often. The result is a prefix-free code, which means
+no code is the beginning of another code, so the compressed bit stream can be decoded without any confusion.
+This technique was developed by David Huffman in 1952 while he was a student at MIT, and it is still used
+today inside file formats such as ZIP, GZIP, PNG and JPEG. The algorithm builds a binary tree from the bottom
+up. It repeatedly takes the two nodes with the smallest frequencies, merges them into a new parent node, and
+puts the parent back into a priority queue until only one node remains. That final node is the root of the tree.
+Reading the path from the root to each leaf, with left meaning zero and right meaning one, gives the code for
+that character. Design and analysis of algorithms teaches us that this greedy choice is optimal for symbol codes.
